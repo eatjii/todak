@@ -1,0 +1,46 @@
+/* 할 일 추가 창 (메인에서도 쓰는 공용 스타일, tasks.css와 같은 모양) */
+.auth-card.task-card { width: min(520px, 100%); text-align: left; }
+.t-form .row-label { display: block; margin: 16px 0 8px; font-size: 14px; font-weight: 800; }
+.t-form > .row-label:first-child { margin-top: 0; }
+.t-form .row-label small { font-weight: 500; color: var(--ink-soft); }
+.task-card .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.task-card .seg button {
+  min-height: 42px; padding: 0 14px;
+  border: 2px solid #e3eaf1; border-radius: 99px; background: var(--white);
+  font: 700 14px var(--font-body); color: var(--ink);
+}
+.task-card .seg button:hover { border-color: #9fd2ff; }
+.task-card .seg button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: var(--white); }
+.task-card .seg.days button { min-width: 44px; padding: 0; }
+.task-card .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.task-card .types button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 6px;
+  border: 2px solid #e3eaf1; border-radius: 18px; background: var(--white);
+  font: 800 14px var(--font-body); color: var(--ink);
+}
+.task-card .types button small { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+.task-card .types button .ti { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
+.task-card .types button .ti img { width: 64%; height: 64%; }
+.task-card .types button[data-type="event"] .ti { background: #d8ecff; }
+.task-card .types button[data-type="task"] .ti { background: #fff0a3; }
+.task-card .types button[data-type="daily"] .ti { background: #def3d2; }
+.task-card .types button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+.t-form input[type="text"], .t-form input[type="date"], .t-form input[type="time"] {
+  width: 100%; height: 50px; padding: 0 14px;
+  border: 2px solid #e5e9ee; border-radius: 14px; background: #fafcfe;
+  font: 500 16px var(--font-body); color: var(--ink);
+}
+.t-form input:focus { outline: none; border-color: var(--blue); background: var(--white); box-shadow: 0 0 0 4px rgba(7, 145, 254, .15); }
+.task-card .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.task-card .two label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: grid; gap: 4px; }
+.t-form [hidden] { display: none !important; }
+.task-card .step-edit { display: grid; gap: 6px; }
+.task-card .step-edit .srow { display: flex; gap: 6px; }
+.task-card .step-edit .srow input { height: 44px; }
+.task-card .step-edit .srow button { flex: none; width: 40px; border: 0; border-radius: 12px; background: #f3f5f8; font-size: 20px; color: var(--ink-soft); }
+.task-card .add-step { margin-top: 6px; min-height: 38px; padding: 0 12px; border: 2px dashed #b9d9f6; border-radius: 99px; background: var(--white); font: 700 13px var(--font-body); color: var(--blue); }
+.t-actions { display: flex; gap: 8px; margin-top: 22px; }
+.t-actions .btn { flex: 1; min-height: 52px; }
+.t-actions .del { flex: 0 0 auto; color: #c2410c; }
+.t-note { min-height: 20px; margin: 10px 0 0; font-size: 14px; color: #b4530b; }

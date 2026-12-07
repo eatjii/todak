@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>토닥 타임 — 토닥토닥</title>
+  <link rel="icon" href="assets/symbol-heart.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/base.css?v=1205t" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/main.css?v=1205t" />
+  <link rel="stylesheet" href="css/chat.css?v=1205t" />
+  <link rel="stylesheet" href="css/talktime.css?v=1205t" />
+  <script src="js/store.js"></script>
+  <script>
+    // 로그인하지 않았으면 로그인 창으로 보내요
+    if (!TodakStore.currentUser()) location.replace("index.html#login");
+  </script>
+</head>
+<body data-page="talktime" class="nx">
+
+  <!-- ========== 상단 메뉴 ========== -->
+  <header class="nx-top">
+    <a class="brand-stack" href="main.html" aria-label="토닥토닥 메인">
+      <img class="symbol" src="assets/symbol-heart.png" alt="" />
+      <img class="wordmark" src="assets/logo-todaktodak-blue.svg" alt="" />
+    </a>
+
+    <nav class="nx-nav" aria-label="주 메뉴">
+      <a href="main.html">홈</a>
+      <div class="nx-drop">
+        <button type="button" id="feat-btn" aria-haspopup="true" aria-expanded="false" aria-controls="feat-menu">주요 기능 <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nx-drop-menu" id="feat-menu" hidden>
+          <a href="today.html"><img src="assets/chars/char-ok.svg" alt="" /><span><b>오늘의 나</b><small>기분 날씨와 에너지</small></span></a>
+          <a href="care.html"><img src="assets/chars/char-calm.svg" alt="" /><span><b>챙기기</b><small>밥·물·잠·약</small></span></a>
+          <a href="tasks.html"><img src="assets/chars/char-one.svg" alt="" /><span><b>할 일 쪼개기</b><small>큰 일을 작게</small></span></a>
+        </div>
+      </div>
+      <a href="chat.html" aria-current="page">토닥이와 이야기</a>
+      <a href="report.html">생활 리포트</a>
+      <a class="nx-help" href="main.html#help">도움이 필요할 때</a>
+    </nav>
+
+    <div class="account-bar">
+      <button type="button" class="btn-logout" data-logout>로그아웃</button>
+      <a class="profile-chip" href="main.html#profile" aria-label="내 프로필">
+        <span class="profile-avatar" data-avatar><img src="assets/icons/hand-palm.svg" alt="" /></span>
+        <span class="profile-name" data-nick>친구</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="ch-wrap">
+    <div class="ch-col">
+      <nav class="ch-tabs" aria-label="이야기 나누기">
+        <a class="ch-tab" href="chat.html"><span class="ti"><img src="assets/symbol-heart.png" alt="" /></span>토닥이</a>
+        <a class="ch-tab tt" href="talktime.html" aria-current="page"><span class="ti"><img src="assets/icons/hand-clasp-pink.svg" alt="" /></span>토닥 타임<span class="tt-chip" data-tt-chip></span></a>
+      </nav>
+
+    <section class="tt-main glass tt-state s-lock" id="st-lock" hidden>
+      <div class="tt-head">
+        <span class="tt-icon"><img src="assets/icons/hand-clasp-pink.svg" alt="" /></span>
+        <div><h1>토닥 타임</h1><p>비슷한 목표를 가진 친구와 하루 한 번, 15분 이야기해요.</p></div>
+        <span class="tt-badge">🔒 아직 잠겨 있어요</span>
+      </div>
+      <div class="tt-body">
+        <p class="tt-title">열리는 조건</p>
+        <ul class="cond">
+          <li class="cell" id="c-days-li"><span class="ic">📅</span><span><b>최근 14일 중 7일 기록하기</b><small>쉬어 간 날도 기록한 날로 쳐요</small></span><span class="num" id="c-days">0 / 7일</span><span class="bar"><i id="c-days-bar" style="width:0%"></i></span></li>
+          <li class="cell" id="c-task-li"><span class="ic">✂️</span><span><b>이번 주 할 일 3개 완료하기</b><small>아주 작은 할 일도 괜찮아요</small></span><span class="num" id="c-task">0 / 3개</span><span class="bar"><i id="c-task-bar" style="width:0%"></i></span></li>
+          <li class="cell ok"><span class="ic">✓</span><span><b>만 18세 이상 확인</b><small>가입할 때 확인했어요</small></span><span class="num">완료</span></li>
+        </ul>
+        <p class="tt-title">토닥 타임은 이렇게 해요</p>
+        <div class="how">
+          <div class="cell"><span class="e">⏱️</span><b>15분</b><small>끝나기 2분 전에 알려 줘요</small></div>
+          <div class="cell"><span class="e">🌙</span><b>하루 1번</b><small>밤 11시 이후엔 쉬어요</small></div>
+          <div class="cell"><span class="e">🎭</span><b>익명</b><small>닉네임으로만 만나요</small></div>
+          <div class="cell"><span class="e">🃏</span><b>주제 카드</b><small>어색하지 않게 시작해요</small></div>
+        </div>
+        <div class="soft-note cell"><img src="assets/symbol-heart.png" alt="" /><span>오늘 기분이 많이 가라앉았다면, 토닥이와 먼저 이야기해 봐요.</span><a href="chat.html">토닥이와 이야기</a></div>
+      </div>
+    </section>
+
+    <section class="tt-main glass tt-state s-wait" id="st-wait" hidden>
+      <div class="tt-head">
+        <span class="tt-icon"><img src="assets/icons/hand-clasp-pink.svg" alt="" /></span>
+        <div><h1>토닥 타임</h1><p>오늘 이야기 나눌 목표를 골라 주세요.</p></div>
+        <span class="tt-badge">오늘 <b>1번</b> 남았어요 · 밤 11시까지</span>
+      </div>
+      <div class="tt-body">
+        <p class="tt-title">요즘 나의 목표</p>
+        <div class="goals">
+          <button type="button" aria-pressed="true">⏰ 아침 9시 전에 일어나기</button>
+          <button type="button" aria-pressed="false">📚 과제 미루지 않기</button>
+          <button type="button" aria-pressed="false">🍚 하루 두 끼 챙기기</button>
+          <button type="button" aria-pressed="false">🚶 10분 걷기</button>
+          <button type="button" aria-pressed="false">🌙 새벽 1시 전에 자기</button>
+        </div>
+        <p class="tt-title">대화 약속</p>
+        <div class="promise cell" id="promise">
+          <label><input type="checkbox" checked /> 연락처·SNS·학교 이름은 나누지 않아요 (자동으로 가려져요)</label>
+          <label><input type="checkbox" checked /> 서로의 하루를 평가하지 않고 들어 줘요</label>
+          <label><input type="checkbox" checked /> 불편하면 언제든 나가거나 신고할 수 있어요</label>
+        </div>
+        <button type="button" class="bigbtn" id="find-btn">친구 찾기</button>
+        <div class="finding cell" id="finding" hidden><span class="dots"><i></i><i></i><i></i></span><span><b>비슷한 목표를 가진 친구를 찾고 있어요</b><small>보통 1분 안에 찾아요 · 못 찾으면 알림으로 알려 드릴게요</small></span><button type="button" id="stop-find">그만 찾기</button></div>
+        <div class="matched cell" id="matched" hidden>
+          <span class="pav" style="background:#e6f3ff"><img src="assets/icons/hand-high-five.svg" alt="" /></span>
+          <span><b>새벽 산책러</b>님을 찾았어요!<small>나와 같은 목표 · 비슷한 아침형 생활</small>
+            <span class="tagrow"><span id="m-goal">⏰ 9시 전 기상</span><span>12일째 기록 중</span></span></span>
+          <button type="button" class="bigbtn" id="start-btn">15분 이야기 시작</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-main glass tt-state s-chat" id="st-chat" hidden>
+      <div class="tt-head">
+        <span class="pav" style="background:#e6f3ff;width:48px;height:48px"><img src="assets/icons/hand-high-five.svg" alt="" /></span>
+        <div><h1 style="font-size:20px">새벽 산책러</h1><p id="c-goal">⏰ 아침 9시 전에 일어나기</p></div>
+        <span class="timer" id="timer" role="timer" aria-live="off"><span class="ring" id="ring"></span><span><b id="t-left">15:00</b><small>남은 시간</small></span></span>
+        <span class="safety"><button type="button" id="leave-btn">나가기</button><button type="button" id="block-btn">차단</button><button type="button" class="rep" id="report-btn">🚩 신고</button></span>
+      </div>
+      <div class="tt-body" id="tt-body">
+        <div class="topic cell"><span class="lab">오늘의 주제</span><b id="topic">오늘 한 일 중 제일 작은 성공은?</b><button type="button" id="topic-btn">다른 주제 ↻</button></div>
+        <div id="tt-log" style="display:contents"></div>
+        <div class="warn2 cell" id="warn2" hidden><span id="warn-text">⏱️ <b>2분</b> 남았어요. 둘 다 원하면 <b>한 번만</b> 10분 더 이야기할 수 있어요.</span><span class="acts"><button type="button" id="no-ext">괜찮아요</button><button type="button" class="pri" id="ext-btn">10분 더 하기</button></span></div>
+      </div>
+      <div class="tt-foot">
+        <form class="input" id="tt-form"><input type="text" id="tt-input" placeholder="새벽 산책러님에게 응원을 남겨 보세요" aria-label="보낼 말" autocomplete="off" /><button class="send" type="submit" aria-label="보내기" style="background:#ec82a3">↑</button></form>
+        <p class="notice">ⓘ 대화는 15분 뒤 자동으로 끝나요. 불편하면 언제든 나가기·신고를 눌러 주세요.</p>
+      </div>
+    </section>
+
+    <section class="tt-main glass tt-state s-end" id="st-end" hidden>
+      <div class="tt-body">
+        <a class="go-chat" href="chat.html" hidden></a><div class="end-hero"><img src="assets/chars/char-highfive.svg" alt="" /><h2>오늘의 토닥 타임이 끝났어요</h2><p>새벽 산책러님과 아침 기상 이야기를 나눴어요.</p></div>
+        <div class="end-stats"><div class="cell"><b id="e-min">15분</b>함께한 시간</div><div class="cell"><b>⏰ 9시 전 기상</b>오늘의 목표</div><div class="cell"><b>내일 아침</b>다시 열려요</div></div>
+        <p class="tt-title" style="margin:6px 0 -4px">새벽 산책러님에게 스티커 보내기</p>
+        <div class="stickers" id="stickers">
+          <button type="button" aria-pressed="true"><img src="assets/icons/hand-heart-pink.svg" alt="" />토닥토닥</button>
+          <button type="button" aria-pressed="false"><img src="assets/icons/hand-thumbs-up.svg" alt="" />잘했어요</button>
+          <button type="button" aria-pressed="false"><img src="assets/icons/hand-fist.svg" alt="" />힘내요</button>
+          <button type="button" aria-pressed="false"><img src="assets/icons/hand-high-five-pink.svg" alt="" />내일도 같이</button>
+        </div>
+        <div class="friend cell"><span class="pav" style="background:#fde3ec"><img src="assets/icons/hand-clasp-pink.svg" alt="" /></span><p><b>토닥 친구</b>로 저장할까요?<small>둘 다 '저장'을 누르면 다음에도 다시 만날 수 있어요.</small></p><span class="acts" id="friend-acts"><button type="button" data-f="no">이번만</button><button type="button" class="pri" data-f="yes">저장할래요</button></span></div>
+      </div>
+    </section>
+    </div>
+
+    <aside class="ch-side">
+      <section class="side-box glass tt-friends" aria-labelledby="fr-title">
+        <h2 id="fr-title">토닥 친구 <small id="fr-count">0 / 10명</small></h2>
+        <ul class="fr-list" id="fr-list"></ul>
+        <p class="fr-note">💡 다시 만나기를 신청하면, 둘 다 토닥 타임이 열려 있을 때 먼저 연결해 드려요. 친구와도 <b>15분 · 하루 1번</b>은 똑같아요. 스티커는 하루에 1개만 보낼 수 있어요.</p>
+      </section>
+      <section class="side-box glass">
+        <h2>토닥 타임 약속</h2>
+        <ul class="rules">
+          <li class="cell"><span class="e">⏱️</span>한 번에 15분, 하루 1번이에요. 둘 다 원하면 10분 한 번 연장돼요.</li>
+          <li class="cell"><span class="e">🎭</span>닉네임으로만 만나요. 연락처·SNS·학교 이름은 자동으로 가려져요.</li>
+          <li class="cell"><span class="e">🚩</span>불편한 말은 신고해 주세요. 관리자가 확인해요.</li>
+          <li class="cell"><span class="e">🌙</span>밤 11시 이후에는 열리지 않아요. 잠이 먼저예요.</li>
+        </ul>
+      </section>
+      <section class="side-help glass">
+        <b>지금 많이 힘들다면</b><br />
+        자살예방상담전화 <b>109</b><br />정신건강위기상담 <b>1577-0199</b><br />
+        24시간 언제든 이야기할 수 있어요.
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/tt-tabs.js?v=1205t"></script>
+  <script src="js/talktime.js?v=1205t"></script>
+  <script src="js/celebrate.js?v=1207j"></script>
+  <script src="js/tour.js?v=1207h"></script>
+</body>
+</html>

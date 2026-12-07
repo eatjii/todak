@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>토닥이와 이야기 — 토닥토닥</title>
+  <link rel="icon" href="assets/symbol-heart.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/base.css?v=1205j" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/main.css?v=1205j" />
+  <link rel="stylesheet" href="css/chat.css?v=1205j" />
+  <script src="js/store.js"></script>
+  <script>
+    // 로그인하지 않았으면 로그인 창으로 보내요
+    if (!TodakStore.currentUser()) location.replace("index.html#login");
+  </script>
+</head>
+<body data-page="chat" class="nx">
+
+  <!-- ========== 상단 메뉴 ========== -->
+  <header class="nx-top">
+    <a class="brand-stack" href="main.html" aria-label="토닥토닥 메인">
+      <img class="symbol" src="assets/symbol-heart.png" alt="" />
+      <img class="wordmark" src="assets/logo-todaktodak-blue.svg" alt="" />
+    </a>
+
+    <nav class="nx-nav" aria-label="주 메뉴">
+      <a href="main.html">홈</a>
+      <div class="nx-drop">
+        <button type="button" id="feat-btn" aria-haspopup="true" aria-expanded="false" aria-controls="feat-menu">주요 기능 <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nx-drop-menu" id="feat-menu" hidden>
+          <a href="today.html"><img src="assets/chars/char-ok.svg" alt="" /><span><b>오늘의 나</b><small>기분 날씨와 에너지</small></span></a>
+          <a href="care.html"><img src="assets/chars/char-calm.svg" alt="" /><span><b>챙기기</b><small>밥·물·잠·약</small></span></a>
+          <a href="tasks.html"><img src="assets/chars/char-one.svg" alt="" /><span><b>할 일 쪼개기</b><small>큰 일을 작게</small></span></a>
+        </div>
+      </div>
+      <a href="chat.html" aria-current="page">토닥이와 이야기</a>
+      <a href="report.html">생활 리포트</a>
+      <a class="nx-help" href="main.html#help">도움이 필요할 때</a>
+    </nav>
+
+    <div class="account-bar">
+      <button type="button" class="btn-logout" data-logout>로그아웃</button>
+      <a class="profile-chip" href="main.html#profile" aria-label="내 프로필">
+        <span class="profile-avatar" data-avatar><img src="assets/icons/hand-palm.svg" alt="" /></span>
+        <span class="profile-name" data-nick>친구</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="ch-wrap">
+    <!-- 대화 -->
+    <div class="ch-col">
+      <nav class="ch-tabs" aria-label="이야기 나누기">
+        <a class="ch-tab" href="chat.html" aria-current="page"><span class="ti"><img src="assets/symbol-heart.png" alt="" /></span>토닥이</a>
+        <a class="ch-tab tt" href="talktime.html"><span class="ti"><img src="assets/icons/hand-clasp-pink.svg" alt="" /></span>토닥 타임<span class="tt-chip" data-tt-chip></span></a>
+      </nav>
+    <section class="ch-main glass" aria-label="토닥이">
+      <div class="ch-head">
+        <span class="todak-face"><img src="assets/symbol-heart.png" alt="" /></span>
+        <div>
+          <h1>토닥이</h1>
+          <p id="ch-sub">토닥이(AI)가 연결되면 말로 편하게 기록할 수 있어요.</p>
+        </div>
+        <div class="ch-mode" role="tablist" aria-label="대화 방식"><button type="button" role="tab" data-mode="talk" aria-selected="true">편하게 말하기</button><button type="button" role="tab" data-mode="button" aria-selected="false">버튼으로만</button></div>
+      </div>
+
+      <!-- 편하게 말하기: 기능이 열리기 전 미리 보기 -->
+      <div class="ch-log" id="talk-log">
+        <div class="ch-preview cell">
+          <b>미리 보기</b> 편하게 말하기는 토닥이(AI)가 연결되면 열려요. 이렇게 이야기하게 될 거예요.
+          <button type="button" data-mode="button">지금은 버튼으로 기록하기 →</button>
+        </div>
+        <span class="ch-day">예시 대화</span>
+
+        <div class="msg ai"><span class="av"><img src="assets/symbol-heart.png" alt="토닥이" /></span>
+          <div class="bub">좋은 아침이에요, <span data-nick>친구</span>님 ☀️<br />어젯밤엔 잠은 좀 잤어요?</div><time>9:12</time></div>
+
+        <div class="msg me"><div class="bub">새벽 2시에 자서 6시간쯤? 좀 피곤해</div><time>9:13</time></div>
+
+        <div class="msg ai"><span class="av"><img src="assets/symbol-heart.png" alt="토닥이" /></span>
+          <div class="bub">6시간이면 버틸 만은 해요. 피곤한 건 당연해요.<br />지금 기분은 어느 쪽에 가까워요?</div><time>9:13</time></div>
+
+        <div class="msg me"><div class="bub">😐 그냥 그래</div><time>9:13</time></div>
+
+        <div class="saved cell">
+          <div class="saved-t"><i>✓</i>오늘 기록에 넣었어요</div>
+          <div class="chips"><b>🌙 수면 6시간</b><b>☁️ 기분 흐림</b><b>⚡ 에너지 2/5</b></div>
+          <div class="acts"><button class="pri" type="button">맞아요</button><button type="button">고칠래요</button></div>
+        </div>
+
+        <div class="msg me"><div class="bub">아 맞다 목요일까지 문화사 레포트 내야 하는데 하나도 안 했어</div><time>9:15</time></div>
+
+        <div class="msg ai"><span class="av"><img src="assets/symbol-heart.png" alt="토닥이" /></span>
+          <div class="bub">괜찮아요, 아직 5일 있어요. 한 번에 하려면 막막하니까 작게 나눠 봤어요.<br />오늘은 <b>1번 하나만</b> 해도 충분해요.</div><time>9:15</time></div>
+
+        <div class="saved cell">
+          <div class="saved-t"><i>✓</i>할 일 쪼개기에 넣을게요 · 12월 10일(목)까지</div>
+          <ol class="steps">
+            <li><span>1</span>주제 한 줄로 정하기<em>오늘 · 10분</em></li>
+            <li><span>2</span>참고 자료 3개 찾기<em>일요일</em></li>
+            <li><span>3</span>서론 세 줄 쓰기<em>월요일</em></li>
+            <li><span>4</span>본론·결론 쓰고 제출<em>수요일</em></li>
+          </ol>
+          <div class="acts"><button class="pri" type="button">이대로 넣기</button><button type="button">날짜 바꿀래요</button></div>
+        </div>
+
+        <div class="msg ai"><span class="av"><img src="assets/symbol-heart.png" alt="토닥이" /></span>
+          <div class="bub"><span class="typing" aria-label="입력 중"><i></i><i></i><i></i></span></div></div>
+      </div>
+
+      <!-- 버튼으로만: 지금 바로 기록돼요 -->
+      <div class="ch-log" id="btn-log" aria-live="polite" hidden>
+        <span class="ch-day" id="ch-date">오늘</span>
+      </div>
+
+      <div class="ch-foot">
+        <div class="choices" id="choices" aria-label="토닥이에게 대답하기" hidden></div>
+        <div id="talk-foot">
+        <div class="quick" aria-label="빠른 답 (미리 보기)">
+          <button type="button">아침 먹었어</button>
+          <button type="button">물 한 잔 마셨어</button>
+          <button type="button">약 먹었어</button>
+          <button type="button">오늘 할 일 보여줘</button>
+          <button type="button">오늘은 쉬고 싶어</button>
+        </div>
+        <div class="input">
+          <input type="text" placeholder="곧 토닥이와 직접 이야기할 수 있어요" aria-label="토닥이에게 보낼 말" disabled />
+          <button class="mic" type="button" aria-label="말로 하기">🎙</button>
+          <button class="send" type="button" aria-label="보내기">↑</button>
+        </div>
+        </div>
+        <p class="notice">ⓘ 토닥이는 상담사가 아니에요. 진단이나 치료를 대신하지 않아요. 많이 힘들 땐 위의 '도움이 필요할 때'를 눌러 주세요.</p>
+      </div>
+    </section>
+    </div>
+
+    <!-- 오른쪽 -->
+    <aside class="ch-side">
+      <section class="side-box glass">
+        <h2>오늘 채운 기록 <small id="rec-date"></small></h2>
+        <ul class="rec">
+          <li class="cell" id="rec-mood"><img src="assets/chars/char-ok.svg" alt="" />오늘의 나<b>아직이에요</b></li>
+          <li class="cell" id="rec-sleep"><img src="assets/chars/char-calm.svg" alt="" />수면<b>아직이에요</b></li>
+          <li class="cell" id="rec-meal"><img src="assets/chars/char-calm.svg" alt="" />식사 · 물<b>아직이에요</b></li>
+          <li class="cell" id="rec-task"><img src="assets/chars/char-one.svg" alt="" />할 일 완료<b>아직이에요</b></li>
+        </ul>
+      </section>
+
+      <section class="side-box glass side-pink">
+        <h2>토닥 타임까지</h2>
+        <div class="meter" id="tt-meter" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="7" aria-label="토닥 타임 열림 조건"><i></i></div>
+        <p id="tt-text">최근 14일 중 7일 기록하면 비슷한 목표를 가진 친구와 15분 이야기할 수 있어요.</p>
+        <div class="lock cell" id="tt-task">🔒 할 일 이번 주 0/3개 완료</div>
+        <a class="tt-go" href="talktime.html">토닥 타임 보러 가기 →</a>
+      </section>
+
+      <section class="side-help glass">
+        <b>지금 많이 힘들다면</b><br />
+        자살예방상담전화 <b>109</b><br />정신건강위기상담 <b>1577-0199</b><br />
+        24시간 언제든 이야기할 수 있어요.<br /><a href="main.html#help">도움이 필요할 때 더 보기 →</a>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/weather.js"></script>
+  <script src="js/smallday.js?v=1205j"></script>
+  <script src="js/tt-tabs.js?v=1205j"></script>
+  <script src="js/chat.js?v=1205j"></script>
+  <script src="js/celebrate.js?v=1207j"></script>
+  <script src="js/tour.js?v=1207h"></script>
+</body>
+</html>

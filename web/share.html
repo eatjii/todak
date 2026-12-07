@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>서로 토닥 — 생활 리포트 — 토닥토닥</title>
+  <link rel="icon" href="assets/symbol-heart.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sub.css" />
+  <link rel="stylesheet" href="css/today.css" />
+  <link rel="stylesheet" href="css/report.css?v=1205u" />
+  <link rel="stylesheet" href="css/share.css?v=1207i" />
+  <script src="js/store.js"></script>
+  <script>if (!TodakStore.currentUser()) location.replace("index.html#login");</script>
+</head>
+<body data-page="report" class="page-soft">
+  <header class="topbar sub-top">
+    <a class="btn btn-outline home-btn" href="main.html">← 메인으로</a>
+    <time class="clock" id="clock">7:57 AM</time>
+    <span></span>
+  </header>
+
+  <main class="today report share">
+    <section class="today-hero">
+      <span class="hero-badge"><img src="assets/icons/hand-high-five-pink.svg" alt="" /></span>
+      <h1>생활 리포트</h1>
+      <nav class="rp-tabs" aria-label="리포트 보기">
+        <a class="rp-tab mine" href="report.html"><span class="ti"><img src="assets/icons/hand-high-five.svg" alt="" /></span>내 리포트</a>
+        <a class="rp-tab" href="share.html" aria-current="page"><span class="ti"><img src="assets/icons/hand-heart-pink.svg" alt="" /></span>서로 토닥</a>
+      </nav>
+      <p class="lead">다른 사람의 한 주를 보며 응원을 남겨요. 비교하는 곳이 아니라, 서로 토닥이는 곳이에요.</p>
+    </section>
+
+    <!-- 내 공개 설정 -->
+    <section class="my-share glass" id="my-share" aria-label="내 리포트 공개 설정">
+      <span class="av" data-avatar><img src="assets/icons/hand-palm.svg" alt="" /></span>
+      <span><b id="pub-title">내 리포트는 지금 비공개예요</b><small>공개하면 기록한 날 수·물·끝낸 할 일과 '작은 성공' 한 줄만 보여요. 기분과 메모는 보이지 않아요.</small></span>
+      <span class="pub-sw" id="pub-sw" role="switch" aria-checked="false" aria-labelledby="pub-title" tabindex="0">공개하기 <i></i></span>
+      <a class="set" href="#share-set" id="set-btn" aria-expanded="false" aria-controls="share-set">보여 줄 항목 고르기 →</a>
+    </section>
+    <section class="share-set glass" id="share-set" aria-label="보여 줄 항목" hidden>
+      <div class="opts">
+        <label><input type="checkbox" data-k="days" checked /> 기록한 날 수</label>
+        <label><input type="checkbox" data-k="water" checked /> 물 평균</label>
+        <label><input type="checkbox" data-k="tasks" checked /> 끝낸 할 일 수</label>
+        <label><input type="checkbox" data-k="win" checked /> 이번 주 작은 성공</label>
+      </div>
+      <form class="win-in" id="win-form"><input type="text" id="win-input" maxlength="40" placeholder="이번 주 작은 성공 한 줄 (예: 물 5잔 마신 날이 3일!)" aria-label="이번 주 작은 성공" /><button type="submit">저장</button></form>
+    </section>
+
+    <!-- 토닥 이야기 -->
+    <section class="sh-sec" aria-labelledby="st-h">
+      <div class="sh-h"><h2 id="st-h">이번 주 토닥 이야기</h2><p>토닥토닥과 함께 생긴 작은 변화들</p><a class="more" href="#">모두 보기 →</a></div>
+      <div class="stories">
+        <article class="story glass">
+          <div class="who"><span class="pav" style="background:#e6f3ff"><img src="assets/icons/hand-high-five.svg" alt="" /></span><span><b>새벽 산책러</b><small>함께한 지 4주</small></span><span class="tag">⏰ 아침 기상</span></div>
+          <div class="change"><span class="from">2일</span><span class="arr">→</span><span class="to">5일</span><span class="lab"><b>9시 전 기상</b>한 주 기준</span></div>
+          <q>알람을 멀리 두라는 토닥 친구 말을 따라 했더니, 처음으로 1교시를 다 들었어요.</q>
+          <div class="foot">기록으로 확인한 변화 <button type="button" class="cheer-btn" data-story data-n="32" aria-pressed="false">👏 응원 32</button></div>
+        </article>
+        <article class="story glass">
+          <div class="who"><span class="pav" style="background:#e3f4da"><img src="assets/icons/hand-ok.svg" alt="" /></span><span><b>느긋한 수달</b><small>함께한 지 3주</small></span><span class="tag">📚 과제</span></div>
+          <div class="change"><span class="from">0번</span><span class="arr">→</span><span class="to">3번</span><span class="lab"><b>마감 전에 낸 과제</b>3주 동안</span></div>
+          <q>레포트를 '서론 세 줄'부터 쪼개니까 시작이 무섭지 않았어요.</q>
+          <div class="foot">기록으로 확인한 변화 <button type="button" class="cheer-btn" data-story data-n="21" aria-pressed="false">👏 응원 21</button></div>
+        </article>
+        <article class="story glass">
+          <div class="who"><span class="pav" style="background:#fde3ec"><img src="assets/icons/hand-thumbs-up.svg" alt="" /></span><span><b>말랑한 감자</b><small>함께한 지 6주</small></span><span class="tag">💧 물</span></div>
+          <div class="change"><span class="from">2잔</span><span class="arr">→</span><span class="to">5잔</span><span class="lab"><b>하루 평균 물</b>한 주 기준</span></div>
+          <q>책상에 컵을 두고 마실 때마다 버튼 하나 누른 게 다예요. 작은 게 쌓이네요.</q>
+          <div class="foot">기록으로 확인한 변화 <button type="button" class="cheer-btn" data-story data-n="18" aria-pressed="false">👏 응원 18</button></div>
+        </article>
+      </div>
+      <p class="note-exp">ⓘ 본인이 동의한 기록과 후기만 실려요. 개인의 경험이며, 모두에게 같은 결과를 약속하지 않아요.</p>
+    </section>
+
+    <!-- 다른 사람 리포트 -->
+    <section class="sh-sec" aria-labelledby="pe-h">
+      <div class="sh-h"><h2 id="pe-h">이번 주 다른 사람들의 리포트</h2><p id="week-range"></p><span class="demo-chip">체험용 예시</span></div>
+      <div class="filters" id="filters" role="group" aria-label="목표로 보기">
+        <button type="button" data-g="all" aria-pressed="true">전체</button>
+        <button type="button" data-g="wake" aria-pressed="false">⏰ 아침 기상</button>
+        <button type="button" data-g="study" aria-pressed="false">📚 과제</button>
+        <button type="button" data-g="meal" aria-pressed="false">🍚 끼니</button>
+        <button type="button" data-g="water" aria-pressed="false">💧 물</button>
+        <button type="button" data-g="sleep" aria-pressed="false">🌙 일찍 자기</button>
+      </div>
+      <div class="peers" id="peers">
+        <article class="peer glass" data-g="wake" data-id="p-wake">
+          <div class="who"><span class="pav" style="background:#e6f3ff"><img src="assets/icons/hand-high-five.svg" alt="" /></span><span><b>새벽 산책러</b><span class="goal">⏰ 9시 전 기상</span><small>12일째 기록 중</small></span></div>
+          <div class="stats">
+            <div><b>5<small>/7일</small></b><span>기록한 날</span><span class="dots7" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+            <div><b>5<small>잔</small></b><span>물 평균</span></div>
+            <div><b>8<small>개</small></b><span>끝낸 할 일</span></div>
+          </div>
+          <div class="win"><small>이번 주 작은 성공</small>알람 한 번에 일어난 날이 3일!</div>
+          <div class="cheers" data-cheers><button type="button">👏 잘하고 있어요</button><button type="button">💧 물 같이 마셔요</button><button type="button">🌱 천천히 가요</button><span class="got">받은 응원 <b data-got="14">14</b></span></div>
+        </article>
+        <article class="peer glass" data-g="study" data-id="p-study">
+          <div class="who"><span class="pav" style="background:#e3f4da"><img src="assets/icons/hand-ok.svg" alt="" /></span><span><b>느긋한 수달</b><span class="goal">📚 과제 미루지 않기</span><small>21일째 기록 중</small></span></div>
+          <div class="stats">
+            <div><b>6<small>/7일</small></b><span>기록한 날</span><span class="dots7" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></span></div>
+            <div><b>4<small>잔</small></b><span>물 평균</span></div>
+            <div><b>11<small>개</small></b><span>끝낸 할 일</span></div>
+          </div>
+          <div class="win"><small>이번 주 작은 성공</small>조별 과제 자료 조사 먼저 끝냄 🙌</div>
+          <div class="cheers" data-cheers><button type="button">👏 잘하고 있어요</button><button type="button">💧 물 같이 마셔요</button><button type="button">🌱 천천히 가요</button><span class="got">받은 응원 <b data-got="9">9</b></span></div>
+        </article>
+        <article class="peer glass" data-g="meal" data-id="p-meal">
+          <div class="who"><span class="pav" style="background:#fde3ec"><img src="assets/icons/hand-thumbs-up.svg" alt="" /></span><span><b>말랑한 감자</b><span class="goal">🍚 하루 두 끼</span><small>40일째 기록 중</small></span></div>
+          <div class="stats">
+            <div><b>3<small>/7일</small></b><span>기록한 날</span><span class="dots7" aria-hidden="true"><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i></span></div>
+            <div><b>3<small>잔</small></b><span>물 평균</span></div>
+            <div><b>2<small>개</small></b><span>끝낸 할 일</span></div>
+          </div>
+          <div class="win"><small>이번 주 작은 성공</small>시험 기간인데도 아침은 챙겼어요</div>
+          <div class="cheers" data-cheers><button type="button">👏 잘하고 있어요</button><button type="button">💧 물 같이 마셔요</button><button type="button">🌱 천천히 가요</button><span class="got">받은 응원 <b data-got="6">6</b></span></div>
+        </article>
+        <article class="peer glass" data-g="sleep" data-id="p-sleep">
+          <div class="who"><span class="pav" style="background:#fff4c2"><img src="assets/icons/hand-peace.svg" alt="" /></span><span><b>졸린 고양이</b><span class="goal">🌙 새벽 1시 전에 자기</span><small>5일째 기록 중</small></span></div>
+          <div class="stats">
+            <div><b>4<small>/7일</small></b><span>기록한 날</span><span class="dots7" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+            <div><b>–</b><span>물 비공개</span></div>
+            <div><b>5<small>개</small></b><span>끝낸 할 일</span></div>
+          </div>
+          <div class="win"><small>이번 주 작은 성공</small>처음으로 4일 연속 기록!</div>
+          <div class="cheers" data-cheers><button type="button">👏 잘하고 있어요</button><button type="button">💧 물 같이 마셔요</button><button type="button">🌱 천천히 가요</button><span class="got">받은 응원 <b data-got="3">3</b></span></div>
+        </article>
+        <p class="peers-empty glass" id="peers-empty" hidden>이 목표로 리포트를 공개한 사람이 아직 없어요.</p>
+      </div>
+      <p class="rules-line">🔒 공개한 사람의 요약만 보여요 · 순위나 비교는 없어요 · 응원은 정해진 문구로만 남겨요 · 불편한 카드는 길게 눌러 신고할 수 있어요</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/common.js"></script>
+  <script src="js/share.js?v=1205u"></script>
+  <script src="js/celebrate.js?v=1207j"></script>
+  <script src="js/tour.js?v=1207h"></script>
+</body>
+</html>

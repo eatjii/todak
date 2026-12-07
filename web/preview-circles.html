@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>노란 원 아이콘 시안 — 토닥토닥</title>
+  <link rel="icon" href="assets/symbol-heart.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    body { background: #fff; }
+    .stage {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 20px 0;
+      min-height: 820px;
+    }
+    .note { text-align: center; color: var(--ink-soft); margin: 0 0 30px; font-size: 15px; }
+
+    /* 08번 시안의 노란 원 3개 */
+    .features {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(18px, 5vw, 56px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .features li:nth-child(2) { margin-top: -14px; }   /* 가운데 원이 살짝 위 */
+    .feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      border-radius: 28px;
+    }
+    .circle {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(104px, 15vw, 150px);
+      aspect-ratio: 1;
+      transition: transform .2s ease;
+    }
+    .circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--yellow);
+      filter: blur(3px);
+    }
+    .circle img {
+      position: relative;
+      width: 58%;
+      height: 58%;
+      object-fit: contain;
+      transition: transform .25s ease;
+    }
+    .feature:hover .circle,
+    .feature:focus-visible .circle { transform: translateY(-6px) scale(1.04); }
+    .feature:hover .circle img { transform: rotate(-8deg); }
+    .label { font-size: clamp(16px, 1.6vw, 19px); font-weight: 800; }
+    .desc { font-size: 13px; color: var(--ink-soft); margin-top: -6px; }
+
+    /* 아래 파란 캐릭터 (08번 느낌) */
+    .buddy {
+      position: absolute;
+      left: 50%;
+      top: 440px;
+      width: max(100%, 700px);
+      height: 700px;
+      transform: translateX(-50%);
+    }
+    .buddy::before {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+      background: linear-gradient(var(--blue) 55%, #bfe0ff);
+      filter: blur(5px);
+    }
+    .eyes { position: absolute; left: 50%; top: 70px; display: flex; gap: 70px; transform: translateX(-50%); }
+    .eye { width: 92px; aspect-ratio: 95/143; border-radius: 50%; background: #fff; position: relative; }
+    .eye::after { content: ""; position: absolute; left: 30%; top: 6%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+
+    /* 대안 아이콘 */
+    .alts { max-width: 880px; margin: 40px auto; padding: 0 20px; }
+    .alts h2 { font-size: 18px; }
+    .alt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .alt { border: 2px solid #eef1f4; border-radius: 18px; padding: 14px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+    .alt .mini { width: 72px; height: 72px; margin: 0 auto 8px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+    .alt .mini img { width: 60%; height: 60%; object-fit: contain; }
+    .alt b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="토닥토닥 처음 화면">
+      <img src="assets/symbol-heart.png" alt="" width="60" height="55" />
+    </a>
+    <time class="clock" id="clock">7:57 AM</time>
+    <span></span>
+  </header>
+
+  <section class="stage">
+    <p class="note">시안 · 로그인 후 메인(08번)의 노란 원 3개 — 기존 손 아이콘 적용</p>
+    <ul class="features">
+      <li>
+        <a class="feature" href="#">
+          <span class="circle"><img src="assets/icons/hand-palm.svg" alt="" /></span>
+          <span class="label">오늘의 나</span>
+          <span class="desc">기분 체크 · 작은 행동</span>
+        </a>
+      </li>
+      <li>
+        <a class="feature" href="#">
+          <span class="circle"><img src="assets/icons/hand-heart-pink.svg" alt="" /></span>
+          <span class="label">챙기기</span>
+          <span class="desc">식사 · 복약</span>
+        </a>
+      </li>
+      <li>
+        <a class="feature" href="#">
+          <span class="circle"><img src="assets/icons/hand-index-one.svg" alt="" /></span>
+          <span class="label">할 일 쪼개기</span>
+          <span class="desc">하나씩 · 다시 시작</span>
+        </a>
+      </li>
+    </ul>
+    <div class="buddy" aria-hidden="true"><div class="eyes"><div class="eye"></div><div class="eye"></div></div></div>
+  </section>
+
+  <section class="alts">
+    <h2>바꿔 볼 수 있는 다른 손 아이콘</h2>
+    <div class="alt-grid">
+      <div class="alt"><div class="mini"><img src="assets/icons/hand-ok.svg" alt="" /></div><b>OK</b>오늘의 나 — "괜찮아?"</div>
+      <div class="alt"><div class="mini"><img src="assets/icons/hand-thumbs-up.svg" alt="" /></div><b>엄지척</b>챙기기 — "잘 챙겼어요"</div>
+      <div class="alt"><div class="mini"><img src="assets/icons/hand-clasp-pink.svg" alt="" /></div><b>맞잡은 손</b>챙기기 — 함께</div>
+      <div class="alt"><div class="mini"><img src="assets/icons/hand-high-five-pink.svg" alt="" /></div><b>하이파이브</b>할 일 — 해냈다!</div>
+      <div class="alt"><div class="mini"><img src="assets/icons/hand-point-right.svg" alt="" /></div><b>가리키기</b>할 일 — 다음 단계</div>
+      <div class="alt"><div class="mini"><img src="assets/icons/hand-crossed.svg" alt="" /></div><b>행운 빌기</b>응원 메시지용</div>
+    </div>
+  </section>
+  <script src="js/common.js"></script>
+</body>
+</html>

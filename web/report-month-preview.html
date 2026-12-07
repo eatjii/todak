@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>월간 리포트 미리보기 — 토닥토닥</title>
+  <link rel="icon" href="assets/symbol-heart.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sub.css" />
+  <link rel="stylesheet" href="css/today.css" />
+  <link rel="stylesheet" href="css/report.css" />
+  <style>
+    /* ---- 월간 시안 전용 ---- */
+    .preview-flag { text-align: center; font-size: 13px; color: #b06a00; background: #fff4d6; padding: 8px; border-radius: 12px; }
+    .seg { display: inline-flex; margin: 14px auto 4px; padding: 4px; border-radius: 99px; background: var(--white); box-shadow: 0 2px 10px rgba(7,145,254,.12); }
+    .seg button { min-width: 88px; height: 40px; border: 0; border-radius: 99px; background: none; font: 800 15px var(--font-body); color: var(--ink-soft); }
+    .seg button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+    .ax-date { font: 700 12px var(--font-body); fill: var(--ink-soft); }
+    .ax-date.is-today { fill: var(--blue); font-weight: 800; }
+    .wk-band { fill: #f4f8fc; }
+    .wk-name { font: 700 11px var(--font-body); fill: #a9b4bf; }
+    .moods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    .moods div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 18px; background: #f6f9fd; font-size: 13px; color: var(--ink-soft); }
+    .moods svg { width: 38px; height: 38px; }
+    .moods b { font-size: 17px; color: var(--ink); }
+    .moods .top { background: var(--blue-soft); box-shadow: inset 0 0 0 2px #9fd2ff; }
+    .sub-h { margin: 16px 0 6px; font-size: 15px; font-weight: 800; }
+    .wk-rates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .wk-rates div { padding: 10px 6px 8px; border-radius: 16px; background: #f6f9fd; text-align: center; font-size: 13px; color: var(--ink-soft); }
+    .wk-rates b { display: block; font-size: 17px; color: var(--ink); }
+    .wk-rates .rate-bar { display: block; height: 6px; margin-top: 6px; border-radius: 99px; background: #e2eaf2; overflow: hidden; }
+    .wk-rates .rate-bar i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
+    .how { margin: -2px 0 6px; font-size: 12.5px; color: var(--ink-soft); }
+    .day-dot { opacity: .38; }
+    .delta { font-weight: 800; color: var(--blue); }
+    .delta.down { color: var(--ink-soft); }
+    @media (max-width: 640px) {
+      .moods svg { width: 30px; height: 30px; }
+      .moods div, .wk-rates div { font-size: 11px; }
+      .moods b, .wk-rates b { font-size: 15px; }
+    }
+  </style>
+</head>
+<body data-page="report" class="page-soft">
+  <header class="topbar sub-top">
+    <a class="btn btn-outline home-btn" href="main.html">← 메인으로</a>
+    <time class="clock" id="clock">7:57 AM</time>
+    <span></span>
+  </header>
+
+  <main class="today report">
+    <p class="preview-flag">미리보기 시안이에요 · 예시 기록으로 그렸어요</p>
+    <section class="today-hero">
+      <span class="hero-badge"><img src="assets/icons/hand-high-five-pink.svg" alt="" /></span>
+      <h1>생활 리포트</h1>
+      <div class="seg" role="group" aria-label="보기 단위"><button type="button" aria-pressed="false">주간</button><button type="button" aria-pressed="true">월간</button></div>
+      <div class="week-nav">
+        <button type="button" class="wk-btn" aria-label="지난달 보기">‹</button>
+        <p class="hero-q">이번 달 · 2026년 11월</p>
+        <button type="button" class="wk-btn" disabled aria-label="다음 달 보기">›</button>
+      </div>
+      <p class="lead">한 달 동안 남긴 기록이에요. 하루하루의 오르내림보다 전체 흐름을 봐 주세요.</p>
+      <div class="sum-chips" id="sum"></div>
+    </section>
+
+    <section class="card rp-card">
+      <div class="card-top">
+        <div>
+          <h2><img class="h-icon" src="assets/icons/hand-ok.svg" alt="" />오늘의 나</h2>
+          <p class="act-reason">날짜별 에너지와 집중력 (5단계, 하루 평균)</p>
+        </div>
+        <a class="go-link" href="today.html">기록하러 가기 →</a>
+      </div>
+      <div class="legend" id="lg-today"></div>
+      <p class="how">옅은 점은 그날 기록, 선은 최근 7일 평균이에요.</p>
+      <div class="chart" id="ch-today"></div>
+      <p class="sub-h">이번 달 기분 날씨</p>
+      <div class="moods" id="moods"></div>
+      <p class="insight" id="in-today"></p>
+    </section>
+
+    <section class="card rp-card">
+      <div class="card-top">
+        <div>
+          <h2><img class="h-icon" src="assets/icons/hand-clasp-pink.svg" alt="" />챙기기</h2>
+          <p class="act-reason">식사 · 물 · 수면 · 복약 (괄호 안은 지난달과 비교)</p>
+          <p class="how" style="margin-top:4px">옅은 점은 그날 기록, 선은 최근 7일 평균이에요.</p>
+        </div>
+        <a class="go-link" href="care.html">기록하러 가기 →</a>
+      </div>
+      <div class="minis" id="ch-care"></div>
+      <p class="insight" id="in-care"></p>
+    </section>
+
+    <section class="card rp-card">
+      <div class="card-top">
+        <div>
+          <h2><img class="h-icon" src="assets/icons/hand-index-one.svg" alt="" />할 일 쪼개기</h2>
+          <p class="act-reason">날짜별 해야 했던 일과 끝낸 일 (과제·일상)</p>
+        </div>
+        <a class="go-link" href="tasks.html">기록하러 가기 →</a>
+      </div>
+      <div class="legend" id="lg-tasks"></div>
+      <p class="how">옅은 점은 그날 끝낸 일, 선은 최근 7일 평균이에요.</p>
+      <div class="chart" id="ch-tasks"></div>
+      <p class="sub-h">주마다 끝낸 비율</p>
+      <div class="wk-rates" id="wk-rates"></div>
+      <p class="insight" id="in-tasks"></p>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/weather.js"></script>
+  <script>
+  (function () {
+    /* ---------- 예시 기록 (11월 1일 ~ 23일) ---------- */
+    var N = 30, TODAY = 23, C = { blue: "#0791fe", pink: "#e0558a", gray: "#97a6b5" };
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var gaps = { 6: 1, 7: 1, 13: 1, 20: 1 };
+    function series(fn) { var a = []; for (var d = 1; d <= N; d++) a.push(d > TODAY || gaps[d] ? null : fn(d)); return a; }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    var energy = series(function (d) { return Math.round(clamp(1.6 + d * .09 + (rnd() - .5) * 1.6, 1, 5) * 10) / 10; });
+    var focus = series(function (d, i) { return Math.round(clamp(1.4 + d * .085 + (rnd() - .5) * 1.6, 1, 5) * 10) / 10; });
+    var weather = energy.map(function (e) { return e == null ? null : clamp(Math.round(e + (rnd() - .5)), 1, 5); });
+    var meals = series(function (d) { return clamp(Math.round(1 + d * .05 + rnd() * 1.4), 0, 3); });
+    var water = series(function (d) { return clamp(Math.round(2 + d * .12 + rnd() * 2.5), 0, 8); });
+    var sleep = series(function () { return Math.round((5 + rnd() * 3) * 2) / 2; });
+    var med = series(function () { return rnd() > .25 ? 100 : 50; });
+    var planned = [], done = [];
+    for (var d = 1; d <= N; d++) {
+      var p = d > TODAY ? (d % 7 === 1 || d % 7 === 0 ? 1 : 2) : clamp(Math.round(1 + rnd() * 3), 0, 4);
+      planned.push(p); done.push(d > TODAY ? null : clamp(Math.round(p * (.35 + d * .02 + rnd() * .3)), 0, p));
+    }
+
+    function $(s) { return document.querySelector(s); }
+    function sum(a) { return a.reduce(function (x, y) { return x + (y || 0); }, 0); }
+    function cnt(a) { return a.filter(function (v) { return v != null; }).length; }
+    function avg(a) { return cnt(a) ? sum(a) / cnt(a) : null; }
+    function r1(v) { return Math.round(v * 10) / 10; }
+    function hrs(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + "시간" + (m % 60 ? " " + m % 60 + "분" : ""); }
+    var DOWS = ["일", "월", "화", "수", "목", "금", "토"];
+    function dlabel(i) { var dt = new Date(2026, 10, i + 1); return "11월 " + (i + 1) + "일 (" + DOWS[dt.getDay()] + ")"; }
+
+    /* ---------- 한 달 선 그래프 ---------- */
+    var charts = [];
+    function chart(host, o) { charts.push([host, o]); draw(host, o); }
+    function draw(host, o) {
+      var W = Math.max(260, host.clientWidth), H = o.height, L = 30, R = 8, T = 18, B = 26;
+      var pw = W - L - R, ph = H - T - B, col = pw / N;
+      function x(i) { return L + col * (i + .5); }
+      function y(v) { return T + (1 - (v - o.min) / (o.max - o.min)) * ph; }
+      var s = '<svg width="' + W + '" height="' + H + '">';
+      // 주(월~일) 띠: 번갈아 옅게 — 11월 1일(일)은 첫 주에 붙여요
+      var weeks = [[0, 7], [8, 14], [15, 21], [22, 28], [29, 29]];
+      weeks.forEach(function (w, k) {
+        if (k % 2 === 0) s += '<rect class="wk-band" x="' + (L + col * w[0]) + '" y="' + (T - 14) + '" width="' + col * (w[1] - w[0] + 1) + '" height="' + (ph + 14) + '" rx="8"/>';
+        if (!o.mini && w[1] - w[0] >= 6) s += '<text class="wk-name" x="' + (L + col * (w[0] + w[1] + 1) / 2) + '" y="' + (T - 4) + '" text-anchor="middle">' + (k + 1) + "주</text>";
+      });
+      s += '<rect class="today-band" x="' + (L + col * (TODAY - 1)) + '" y="' + (T - 14) + '" width="' + col + '" height="' + (ph + 14) + '" rx="4"/>';
+      s += '<g class="grid">';
+      o.ticks.forEach(function (t) {
+        s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + t + "</text>";
+      });
+      s += '</g><line class="base-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(o.min) + '" y2="' + y(o.min) + '"/>';
+      var marks = W < 420 ? [1, 8, 15, 22, 29] : [1, 5, 10, 15, 20, 25, 30];
+      marks.forEach(function (d) { if (Math.abs(d - TODAY) > (W < 420 ? 2 : 1)) s += '<text class="ax-date" x="' + x(d - 1) + '" y="' + (H - 6) + '" text-anchor="middle">' + d + "</text>"; });
+      s += '<text class="ax-date is-today" x="' + x(TODAY - 1) + '" y="' + (H - 6) + '" text-anchor="middle">오늘</text>';
+      s += '<line class="cross" x1="0" x2="0" y1="' + (T - 10) + '" y2="' + (T + ph) + '" visibility="hidden"/>';
+      o.series.forEach(function (se) {
+        var d = "", pen = false;
+        roll(se.values).forEach(function (v, i) { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); pen = true; });
+        s += '<path class="s-line" d="' + d + '" stroke="' + se.color + '"' + (se.dash ? ' stroke-dasharray="5 5" style="stroke-width:2"' : "") + "/>";
+      });
+      // 그날그날 기록은 옅은 점으로
+      o.series.forEach(function (se) {
+        if (se.dash) return;
+        se.values.forEach(function (v, i) {
+          if (v == null) return;
+          s += '<circle class="day-dot" cx="' + x(i) + '" cy="' + y(v) + '" r="3" fill="' + se.color + '"/>';
+        });
+      });
+      for (var i = 0; i < N; i++) s += '<rect class="hit" data-i="' + i + '" x="' + (L + col * i) + '" y="0" width="' + col + '" height="' + H + '"/>';
+      host.innerHTML = s + '</svg><div class="tip"></div>';
+      var tip = host.querySelector(".tip"), cross = host.querySelector(".cross");
+      function show(i) {
+        tip.innerHTML = "<b>" + dlabel(i) + "</b>" + (o.extra ? o.extra(i) : "") + o.series.map(function (se) {
+          var v = se.values[i], r = roll(se.values)[i], f = se.fmt || function (z) { return z; };
+          return '<div><i style="background:' + se.color + '"></i>' + se.name + " " + (v == null ? "기록 없음" : f(v)) + (r == null ? "" : ' <small style="opacity:.7">(7일 평균 ' + f(Math.round(r * 10) / 10) + ")</small>") + "</div>";
+        }).join("");
+        cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+        tip.classList.add("show");
+        var tw = tip.offsetWidth, left = x(i) + 12; if (left + tw > W) left = x(i) - 12 - tw;
+        tip.style.left = Math.max(0, left) + "px";
+      }
+      host.querySelectorAll(".hit").forEach(function (r) {
+        r.addEventListener("pointerenter", function () { show(+r.dataset.i); });
+        r.addEventListener("click", function () { show(+r.dataset.i); });
+      });
+      host.onpointerleave = function () { tip.classList.remove("show"); cross.setAttribute("visibility", "hidden"); };
+    }
+    /* 최근 7일 평균 (기록한 날만으로, 앞으로 남은 날은 비워요) */
+    function roll(a) {
+      return a.map(function (v, i) {
+        if (i >= TODAY && v == null) return null;
+        var w = a.slice(Math.max(0, i - 6), i + 1).filter(function (x) { return x != null; });
+        return w.length ? w.reduce(function (p, q) { return p + q; }, 0) / w.length : null;
+      });
+    }
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { charts.forEach(function (c) { draw(c[0], c[1]); }); }, 120); });
+    function legend(el, ss) { el.innerHTML = ss.map(function (se) { return '<span><i class="' + (se.dash ? "dash" : "") + '" style="border-color:' + se.color + '"></i>' + se.name + "</span>"; }).join(""); }
+
+    /* ---------- 요약 ---------- */
+    var active = 0; for (var i = 0; i < TODAY; i++) if (energy[i] != null || meals[i] != null) active++;
+    var pastPlan = sum(planned.slice(0, TODAY)), doneAll = sum(done);
+    $("#sum").innerHTML = "<span>기록한 날 <b>" + active + "일</b></span><span>챙겨 먹은 끼니 <b>" + sum(meals) + "끼</b></span>" +
+      "<span>평균 수면 <b>" + hrs(avg(sleep)) + "</b></span><span>끝낸 할 일 <b>" + doneAll + "개</b></span>";
+
+    /* 오늘의 나 */
+    var sT = [{ name: "에너지", color: C.blue, values: energy }, { name: "집중력", color: C.pink, values: focus }];
+    legend($("#lg-today"), sT);
+    chart($("#ch-today"), { series: sT, min: 0, max: 5, ticks: [1, 2, 3, 4, 5], height: 240,
+      extra: function (i) { return weather[i] ? "<div>기분 날씨 " + TodakWeather.MOODS[weather[i] - 1].name + "</div>" : ""; } });
+    var wc = [0, 0, 0, 0, 0]; weather.forEach(function (w) { if (w) wc[w - 1]++; });
+    var topW = wc.indexOf(Math.max.apply(null, wc));
+    $("#moods").innerHTML = TodakWeather.MOODS.map(function (m, k) {
+      return '<div class="' + (k === topW ? "top" : "") + '">' + TodakWeather.icon(m.v, "todak") + "<b>" + wc[k] + "일</b>" + m.name + "</div>";
+    }).join("");
+    var first = avg(energy.slice(0, 11)), last = avg(energy.slice(11, TODAY));
+    $("#in-today").textContent = "이번 달은 ‘" + TodakWeather.MOODS[topW].name + "’인 날이 가장 많았어요. 월초보다 요즘 에너지가 평균 " +
+      r1(last - first) + "단계 올라왔어요. 천천히 회복하고 있어요.";
+
+    /* 챙기기 */
+    var minis = [
+      { k: "m", name: "식사", v: meals, min: 0, max: 3, ticks: [1, 2, 3], fmt: function (v) { return v + "끼"; }, sub: "하루 평균 " + r1(avg(meals)) + "끼", d: "+0.4끼" },
+      { k: "w", name: "물", v: water, min: 0, max: 8, ticks: [2, 4, 6, 8], fmt: function (v) { return v + "잔"; }, sub: "하루 평균 " + r1(avg(water)) + "잔", d: "+1.1잔" },
+      { k: "s", name: "수면", v: sleep, min: 0, max: 12, ticks: [4, 8, 12], fmt: hrs, sub: "평균 " + hrs(avg(sleep)), d: "-20분", down: true },
+      { k: "p", name: "복약", v: med, min: 0, max: 100, ticks: [50, 100], fmt: function (v) { return v + "%"; }, sub: "평균 " + Math.round(avg(med)) + "%", d: "+6%" }
+    ];
+    $("#ch-care").innerHTML = minis.map(function (m) {
+      return '<div class="mini"><div class="mini-top"><b>' + m.name + "</b><small>" + m.sub + ' <span class="delta' + (m.down ? " down" : "") + '">(' + m.d + ')</span></small></div><div class="mini-chart" id="mc-' + m.k + '"></div></div>';
+    }).join("");
+    minis.forEach(function (m) {
+      chart($("#mc-" + m.k), { mini: true, series: [{ name: m.name, color: C.blue, values: m.v, fmt: m.fmt }], min: m.min, max: m.max, ticks: m.ticks, height: 150 });
+    });
+    $("#in-care").textContent = "지난달보다 물을 하루 1잔 더 마셨어요. 잠은 조금 줄었으니, 이번 주는 평소보다 30분 일찍 누워 볼까요?";
+
+    /* 할 일 쪼개기 */
+    var sK = [{ name: "해야 했던 일", color: C.gray, values: planned, dash: true, fmt: function (v) { return v + "개"; } },
+              { name: "끝낸 일", color: C.blue, values: done, fmt: function (v) { return v + "개"; } }];
+    legend($("#lg-tasks"), sK);
+    chart($("#ch-tasks"), { series: sK, min: 0, max: 4, ticks: [1, 2, 3, 4], height: 220 });
+    var wks = [[1, 8, "1주"], [9, 15, "2주"], [16, 22, "3주"], [23, 29, "4주"], [30, 30, "5주"]];
+    $("#wk-rates").innerHTML = wks.map(function (w) {
+      var p = 0, dn = 0, fut = w[0] > TODAY;
+      for (var d = w[0]; d <= Math.min(w[1], TODAY); d++) { p += planned[d - 1]; dn += done[d - 1] || 0; }
+      var pct = p ? Math.round(dn / p * 100) : 0;
+      return "<div>" + w[2] + "<b>" + (fut ? "–" : pct + "%") + '</b><span class="rate-bar"><i style="width:' + (fut ? 0 : pct) + '%"></i></span></div>';
+    }).join("");
+    $("#in-tasks").textContent = "해야 했던 " + pastPlan + "개 중 " + doneAll + "개를 끝냈어요. 주가 지날수록 끝내는 비율이 조금씩 올라가고 있어요.";
+  })();
+  </script>
+</body>
+</html>

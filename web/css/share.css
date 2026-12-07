@@ -1,0 +1,101 @@
+/* 생활 리포트 — 서로 토닥 탭 */
+.report.share { max-width: 1040px; }
+.sh-sec { margin-top: 30px; }
+.sh-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+.sh-h h2 { margin: 0; font-size: 20px; }
+.sh-h p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.sh-h .more { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--blue-deep); text-decoration: none; }
+
+.glass { background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 #fff, 0 14px 34px -22px rgba(7,100,200,.35); border-radius: 26px; }
+
+/* 내 공개 설정 */
+.my-share { display: flex; align-items: center; gap: 14px; padding: 16px 20px; margin-top: 22px; }
+.my-share .av { width: 44px; height: 44px; border-radius: 50%; background: #ffd400; display: grid; place-items: center; flex: none; }
+.my-share .av img { width: 26px; }
+.my-share b { font-size: 15px; }
+.my-share small { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.pub-sw { flex: none; margin-left: auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.pub-sw i { width: 46px; height: 26px; border-radius: 99px; background: #d9e2ec; position: relative; }
+.pub-sw i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.my-share .set { font-size: 13px; font-weight: 700; color: var(--blue-deep); text-decoration: none; white-space: nowrap; }
+
+/* 토닥 이야기 */
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.story { padding: 20px; display: grid; gap: 12px; align-content: start;
+  background: radial-gradient(90% 90% at 92% 0%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 50%),
+    linear-gradient(205deg, rgba(255,214,227,.6) 0%, rgba(255,217,208,.6) 50%, rgba(255,240,218,.6) 100%); }
+.story .who { display: flex; align-items: center; gap: 10px; }
+.story .who span.pav { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
+.story .who img { width: 22px; }
+.story .who b { font-size: 14.5px; }
+.story .who small { display: block; font-size: 12px; color: var(--ink-soft); }
+.story .tag { margin-left: auto; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: #fff; color: #c2185b; }
+.change { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.9); }
+.change .lab { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+.change .from, .change .to { font: 600 26px/1 var(--font-display); }
+.change .from { color: #9aa4b0; }
+.change .to { color: var(--blue-deep); }
+.change .arr { color: #c2185b; font-weight: 800; }
+.change .lab b { display: block; color: var(--ink); font-size: 13.5px; }
+.story q { font-size: 14.5px; line-height: 1.55; color: var(--ink); quotes: "“" "”"; }
+.story .foot { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-soft); }
+.story .foot button { margin-left: auto; }
+.cheer-btn { font: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 99px; border: 0; cursor: pointer; background: #fff; color: #c2185b; box-shadow: inset 0 0 0 1.5px #ec82a3; transition: background .2s, color .2s, transform .15s; }
+.cheer-btn:hover { background: #fff0f5; }
+.note-exp { margin: 10px 4px 0; font-size: 12px; color: var(--ink-soft); }
+
+/* 다른 사람 리포트 */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button { font: inherit; font-size: 14px; font-weight: 700; padding: 9px 14px; border-radius: 99px; border: 1px solid #e3eefb; background: #fff; color: var(--ink-soft); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.peers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.peer { padding: 20px; display: grid; gap: 14px; }
+.peer .who { display: flex; align-items: center; gap: 10px; }
+.peer .pav { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; }
+.peer .pav img { width: 24px; }
+.peer .who b { font-size: 15px; }
+.peer .goal { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #fde3ec; color: #c2185b; margin-left: 4px; }
+.peer .who small { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { padding: 12px 10px; border-radius: 16px; background: rgba(255,255,255,.85); text-align: center; }
+.stats b { display: block; font: 600 22px/1.1 var(--font-display); color: var(--ink); }
+.stats b small { font: 700 12px/1 var(--font-body); color: var(--ink-soft); margin-left: 2px; }
+.stats span { font-size: 12px; color: var(--ink-soft); }
+.dots7 { display: flex; gap: 5px; justify-content: center; margin: 4px 0 2px; }
+.dots7 i { width: 9px; height: 9px; border-radius: 50%; background: #dbe6f3; }
+.dots7 i.on { background: var(--blue); }
+.win { padding: 12px 14px; border-radius: 16px; background: #fffbe6; font-size: 14px; line-height: 1.5; }
+.win small { display: block; font-size: 11.5px; font-weight: 800; color: #b07a00; margin-bottom: 3px; }
+.cheers { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cheers button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 99px; cursor: pointer; border: 1px solid #f7d0dc; background: #fff; color: var(--ink); }
+.cheers button.sent { background: #fde3ec; border-color: #ec82a3; color: #c2185b; }
+.cheers .got { margin-left: auto; font-size: 12px; color: var(--ink-soft); }
+.rules-line { margin: 18px 4px 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.6; }
+.cheers button:focus-visible, .cheer-btn:focus-visible, .filters button:focus-visible, .pub-sw:focus-visible, .set:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.pub-sw { cursor: pointer; }
+.pub-sw[aria-checked="true"] i { background: #ec82a3; }
+.pub-sw[aria-checked="true"] i::after { left: 23px; }
+.pub-sw i::after { transition: left .2s ease; }
+.my-share.on .av { background: #fde3ec; }
+.share-set { margin-top: 10px; padding: 16px 20px; display: grid; gap: 12px; }
+.share-set[hidden] { display: none; }
+.share-set .opts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.share-set label { display: inline-flex; align-items: center; gap: 8px; }
+.share-set input[type=checkbox] { width: 18px; height: 18px; accent-color: #ec82a3; }
+.share-set .win-in { display: flex; gap: 8px; align-items: center; }
+.share-set .win-in input { flex: 1; font: inherit; font-size: 14px; padding: 11px 14px; border-radius: 14px; border: 1px solid #f7d0dc; background: #fff; }
+.share-set .win-in button { font: inherit; font-size: 13px; font-weight: 700; padding: 11px 16px; border-radius: 99px; border: 0; background: #ec82a3; color: #fff; cursor: pointer; }
+.peer[hidden] { display: none; }
+.cheer-btn.sent, .cheer-btn.sent:hover { background: #ec82a3; color: #fff; box-shadow: none; }
+.cheer-btn.sent { animation: cheer-pop .35s ease; }
+@keyframes cheer-pop { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .cheer-btn.sent { animation: none; } }
+.demo-chip { font-size: 11px; font-weight: 500; color: rgba(35,31,32,.4); margin-left: 6px; }
+.peers-empty { padding: 20px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 860px) {
+  .stories { grid-template-columns: 1fr; }
+  .peers { grid-template-columns: 1fr; }
+  .my-share { flex-wrap: wrap; }
+  .pub-sw { margin-left: 0; }
+}
